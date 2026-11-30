@@ -76,7 +76,7 @@ dependencies = [
     "pandas>=1.1.4",
     "packaging>=25.0", # general utilities
     "seaborn>=0.11.0", # plotting
-    "ultralytics>=8.4.223",
+    "ultralytics>=8.4.224",
 ]
 
 # Optional dependencies ------------------------------------------------------------------------------------------------
