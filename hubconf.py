@@ -102,8 +102,8 @@ def custom(path="path/to/model.pt", autoshape=True, _verbose=True, device=None):
 
     Raises:
         Exception: If the model loading fails due to invalid path or incompatible model state, with helpful suggestions
-            including a reference to the troubleshooting page:
-            https://docs.ultralytics.com/yolov5/tutorials/pytorch-hub-model-loading
+            including a reference to the troubleshooting
+            page: https://docs.ultralytics.com/yolov5/tutorials/pytorch-hub-model-loading
 
     Examples:
         ```python
