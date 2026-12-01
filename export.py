@@ -53,6 +53,7 @@ from models.experimental import attempt_load
 from models.yolo import Detect
 from utils.general import (
     LOGGER,
+    YAML,
     Profile,
     check_dataset,
     check_img_size,
@@ -64,7 +65,6 @@ from utils.general import (
     get_default_args,
     print_args,
     url2file,
-    yaml_save,
 )
 from utils.torch_utils import select_device, smart_inference_mode
 
@@ -341,7 +341,7 @@ def export_openvino(file, metadata, half, int8, data, prefix=colorstr("OpenVINO:
         ov_model = mo.convert_model(f_onnx, model_name=file.stem, framework="onnx", compress_to_fp16=half)  # export
 
     ov.serialize(ov_model, f_ov)  # save
-    yaml_save(Path(f) / file.with_suffix(".yaml").name, metadata)  # add metadata.yaml
+    YAML.save(Path(f) / file.with_suffix(".yaml").name, metadata)  # add metadata.yaml
     return f, None
 
 
@@ -372,7 +372,7 @@ def export_paddle(model, im, file, metadata, prefix=colorstr("PaddlePaddle:")): 
     f = str(file).replace(".pt", f"_paddle_model{os.sep}")
 
     pytorch2paddle(module=model, save_dir=f, jit_type="trace", input_examples=[im])  # export
-    yaml_save(Path(f) / file.with_suffix(".yaml").name, metadata)  # add metadata.yaml
+    YAML.save(Path(f) / file.with_suffix(".yaml").name, metadata)  # add metadata.yaml
     return f, None
 
 

@@ -28,6 +28,7 @@ from utils import TryExcept
 from utils.dataloaders import letterbox
 from utils.general import (
     LOGGER,
+    YAML,
     Profile,
     check_requirements,
     check_suffix,
@@ -40,7 +41,6 @@ from utils.general import (
     scale_boxes,
     xywh2xyxy,
     xyxy2xywh,
-    yaml_load,
 )
 from utils.torch_utils import copy_attr, smart_inference_mode
 
@@ -640,7 +640,7 @@ class DetectMultiBackend(nn.Module):
 
         # class names
         if "names" not in locals():
-            names = yaml_load(data)["names"] if data else {i: f"class{i}" for i in range(999)}
+            names = YAML.load(data)["names"] if data else {i: f"class{i}" for i in range(999)}
 
         self.__dict__.update(locals())  # assign all variables to self
 
@@ -763,7 +763,7 @@ class DetectMultiBackend(nn.Module):
     def _load_metadata(f=Path("path/to/meta.yaml")):
         """Loads metadata from a YAML file, returning 'stride' and 'names' if the file exists, else 'None'."""
         if f.exists():
-            d = yaml_load(f)
+            d = YAML.load(f)
             return d["stride"], d["names"]  # assign stride, names
         return None, None
 
