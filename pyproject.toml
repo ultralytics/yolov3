@@ -75,7 +75,7 @@ dependencies = [
     "pandas>=1.1.4",
     "packaging>=25.0", # general utilities
     "seaborn>=0.11.0", # plotting
-    "ultralytics>=8.4.224",
+    "ultralytics>=8.4.233",
 ]
 
 # Optional dependencies ------------------------------------------------------------------------------------------------
@@ -95,6 +95,7 @@ export = [
 # nvidia-pyindex  # TensorRT export
 # nvidia-tensorrt  # TensorRT export
 logging = [
+    "wandb", # https://docs.ultralytics.com/integrations/weights-biases
     "comet_ml", # https://docs.ultralytics.com/integrations/comet
     "tensorboard>=2.13.0",
     "dvclive>=2.12.0",
