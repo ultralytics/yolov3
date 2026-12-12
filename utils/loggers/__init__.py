@@ -251,7 +251,7 @@ class Loggers:
         x = dict(zip(self.keys, vals))
         if run := self.platform:
             run.epoch, run.tloss = epoch, vals[:3]
-            run.metrics = {k: float(x[k]) for k in self.keys[3:]}
+            run.metrics = dict(zip(run.validator.metrics.keys + self.keys[7:], map(float, vals[3:])))
             run.fitness, run.best_fitness = fi.item(), np.asarray(best_fitness).item()
             if fi == best_fitness:
                 run.stopper.best_epoch = epoch + 1
@@ -310,7 +310,7 @@ class Loggers:
     def on_train_end(self, last, best, epoch, results):
         """Save result plots at training end and log final metrics, images, and model artifacts to enabled loggers."""
         if run := self.platform:
-            run.metrics = dict(zip(self.keys[3:10], map(float, results)))
+            run.metrics = dict(zip(run.validator.metrics.keys + self.keys[7:10], map(float, results)))
             run.fitness = run.best_fitness
             platform.on_train_end(run)
 
