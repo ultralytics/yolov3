@@ -33,6 +33,7 @@ from ultralytics.utils import (  # noqa: F401
     YAML,
     colorstr,
     get_default_args,
+    is_kaggle,
 )
 from ultralytics.utils.checks import check_font, is_ascii, print_args  # noqa: F401
 from ultralytics.utils.checks import check_requirements as check_requirements_ultralytics
@@ -45,12 +46,14 @@ from ultralytics.utils.ops import (  # noqa: F401
     Profile,
     clip_boxes,
     make_divisible,
+    segments2boxes,
     xywh2xyxy,
     xywhn2xyxy,
     xyxy2xywh,
     xyxy2xywhn,
 )
-from ultralytics.utils.patches import torch_load
+from ultralytics.utils.patches import imshow as imshow_ultralytics
+from ultralytics.utils.patches import imwrite, torch_load
 from ultralytics.utils.torch_utils import intersect_dicts, one_cycle  # noqa: F401
 
 from utils import TryExcept, emojis
@@ -104,11 +107,6 @@ def is_jupyter():
 
         return get_ipython() is not None
     return False
-
-
-def is_kaggle():
-    """Determines if the environment is a Kaggle Notebook by checking environment variables."""
-    return os.environ.get("PWD") == "/kaggle/working" and os.environ.get("KAGGLE_URL_BASE") == "https://www.kaggle.com"
 
 
 def is_docker() -> bool:
@@ -480,15 +478,6 @@ def segment2box(segment, width=640, height=640):
     return np.array([x.min(), y.min(), x.max(), y.max()]) if any(x) else np.zeros((1, 4))  # xyxy
 
 
-def segments2boxes(segments):
-    """Converts segmentation labels to bounding box labels in format (xywh) from (xy1, xy2, ...)."""
-    boxes = []
-    for s in segments:
-        x, y = s.T  # segment xy
-        boxes.append([x.min(), y.min(), x.max(), y.max()])  # xyxy
-    return xyxy2xywh(np.array(boxes))  # xywh
-
-
 def resample_segments(segments, n=1000):
     """Resamples segments to a fixed number of points (n), returning up-sampled (n,2) segment arrays."""
     for i, s in enumerate(segments):
@@ -756,7 +745,6 @@ def increment_path(path, exist_ok=False, sep="", mkdir=False):
 
 # OpenCV Multilanguage-friendly functions
 # ------------------------------------------------------------------------------------
-imshow_ = cv2.imshow  # copy to avoid recursion errors
 
 
 def imread(filename, flags=cv2.IMREAD_COLOR):
@@ -764,26 +752,9 @@ def imread(filename, flags=cv2.IMREAD_COLOR):
     return cv2.imdecode(np.fromfile(filename, np.uint8), flags)
 
 
-def imwrite(filename, img):
-    """Write an image to a file, supporting multilanguage paths; returns True on success, False on failure.
-
-    Args:
-        filename (str): Destination file path.
-        img (np.ndarray): Image array to write.
-
-    Returns:
-        (bool): True if the image was written successfully, False otherwise.
-    """
-    try:
-        cv2.imencode(Path(filename).suffix, img)[1].tofile(filename)
-        return True
-    except Exception:
-        return False
-
-
 def imshow(path, im):
-    """Display image `im` (ndarray) in an OpenCV window named `path`, encoding the name for non-ASCII support."""
-    imshow_(path.encode("unicode_escape").decode(), im)
+    """Display an image using the legacy path and im keyword arguments."""
+    imshow_ultralytics(path, im)
 
 
 if Path(inspect.stack()[0].filename).parent.parent.as_posix() in inspect.stack()[-1].filename:

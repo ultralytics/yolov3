@@ -4,10 +4,8 @@
 import os
 import platform
 import warnings
-from contextlib import contextmanager
 
 import torch
-import torch.distributed as dist
 from torch import nn
 from torch.nn.parallel import DistributedDataParallel as DDP
 from ultralytics.utils.torch_utils import (  # noqa: F401
@@ -15,9 +13,11 @@ from ultralytics.utils.torch_utils import (  # noqa: F401
     copy_attr,
     fuse_conv_and_bn,
     initialize_weights,
+    is_parallel,
     model_info,
     scale_img,
     time_sync,
+    torch_distributed_zero_first,
 )
 
 from utils.general import LOGGER, check_version, colorstr, file_date, git_describe
@@ -70,16 +70,6 @@ def smart_DDP(model):
         return DDP(model, device_ids=[LOCAL_RANK], output_device=LOCAL_RANK, static_graph=True)
     else:
         return DDP(model, device_ids=[LOCAL_RANK], output_device=LOCAL_RANK)
-
-
-@contextmanager
-def torch_distributed_zero_first(local_rank: int):
-    """Context manager ensuring ordered execution in distributed training by synchronizing local masters first."""
-    if local_rank not in [-1, 0]:
-        dist.barrier(device_ids=[local_rank])
-    yield
-    if local_rank == 0:
-        dist.barrier(device_ids=[0])
 
 
 # Keep local (do not dedup): YOLOv3 banner plus batch_size divisibility check absent from ultralytics select_device
@@ -172,11 +162,6 @@ def profile(input, ops, n=10, device=None):
                 results.append(None)
             torch.cuda.empty_cache()
     return results
-
-
-def is_parallel(model):
-    """Checks if a model is using DataParallel (DP) or DistributedDataParallel (DDP)."""
-    return type(model) in (nn.parallel.DataParallel, nn.parallel.DistributedDataParallel)
 
 
 def de_parallel(model):
