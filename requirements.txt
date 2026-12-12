@@ -14,9 +14,10 @@ scipy>=1.4.1                 # Scientific computing (e.g. IoU, metrics)
 ultralytics-thop>=2.2.5      # Model profiling - FLOPs and parameter count
 torch>=1.8.0                 # Core PyTorch for training/inference
 torchvision>=0.9.0           # Torch utilities for vision (transforms, datasets)
-ultralytics>=8.4.224         # YOLO framework library (models, training, utils)
+ultralytics>=8.4.233         # YOLO framework library (models, training, utils)
 
 # Logging ---------------------------------------------------------------------
+# wandb
 # tensorboard>=2.4.1         # Visual logging (scalars, images)
 # clearml>=1.2.0             # Experiment tracking
 # comet_ml                   # Another logging/monitoring tool
