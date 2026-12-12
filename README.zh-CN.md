@@ -173,7 +173,7 @@ YOLOv3 的检测能力建立在几个核心思想之上，使其兼具准确与�
 使用 `train.py` 训练目标检测模型时，`--project` 指定本地输出目录。若要比较多次训练的结果，可以使用以下工具。
 
 - [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) 需要 Python 3.11 或更高版本。设置 `ULTRALYTICS_API_KEY` 环境变量，然后在训练命令中添加 `--platform-project yolov3-demo`，即可上传指标、日志和模型权重。要继续上传日志，请再次指定相同的 `--platform-project`。
-- [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) 需要先运行 `pip install wandb` 和 `wandb login`。如需离线记录，请在训练前设置 `WANDB_MODE=offline`。
+- [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) 需要先运行 `pip install wandb` 和 `wandb login`。训练前可设置 `WANDB_MODE=offline` 在本地记录，或设置 `WANDB_MODE=disabled` 跳过 W&B。
 
 已有项目可查阅 [Comet](https://docs.ultralytics.com/integrations/comet) 集成文档。有关 [Roboflow](https://docs.ultralytics.com/integrations/roboflow) 和 [Intel OpenVINO](https://docs.ultralytics.com/integrations/openvino) 等工具请参阅[集成指南](https://docs.ultralytics.com/integrations)。
 
