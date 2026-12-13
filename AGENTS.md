@@ -1,7 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
 ## Core Principles (CRITICAL)
 
 **Less is more. The simplest solution is the best solution.** The action hierarchy for every change: **Delete > Replace > Add**.
@@ -29,37 +27,39 @@ After opening a PR:
 ## Commands
 
 ```bash
-uv pip install -r requirements.txt # install (never bare pip install)
+uv pip install -r requirements.txt
 
-# There is no pytest suite. CI smoke-tests the real scripts; the full loop (val/detect on both
-# official and trained weights, plus torch.hub custom-load traces) is in .github/workflows/ci-testing.yml.
-# Fast local subset (--name smoke --exist-ok pins the save dir; without it train auto-increments runs/train/exp<N>):
+# No pytest suite: CI smoke-tests the real scripts (full loop, incl. torch.hub custom-load + trace, in ci-testing.yml).
 python train.py --imgsz 64 --batch 32 --weights yolov3-tiny.pt --cfg yolov3-tiny.yaml --epochs 1 --device cpu --name smoke --exist-ok
 python val.py --imgsz 64 --batch 32 --weights runs/train/smoke/weights/best.pt --device cpu
 python detect.py --imgsz 64 --weights yolov3-tiny.pt --device cpu
 python export.py --weights yolov3-tiny.pt --img 64 --include torchscript
-python models/yolo.py --cfg yolov3-tiny.yaml # build model from YAML
-python hubconf.py --model yolov3-tiny        # PyTorch Hub load test
+python models/yolo.py --cfg yolov3-tiny.yaml
+python hubconf.py --model yolov3-tiny
 
-ruff format . && ruff check --fix . # format/lint (line-length 120, source of truth: pyproject.toml [tool.ruff])
+ruff format . && ruff check --fix . # config in pyproject.toml [tool.ruff], line-length 120
 ```
 
-CI (`ci-testing.yml`) runs the smoke tests on ubuntu-latest and windows-latest with latest-stable Python, plus ubuntu jobs on Python 3.11 and on the Python 3.8 + torch 1.8.0 floor — keep code compatible with Python>=3.8 and PyTorch>=1.8, and never assume newer APIs without a version gate.
+CI (`ci-testing.yml`) runs on ubuntu, windows and macOS with Python 3.15, plus an ubuntu floor job on Python 3.8 + torch 1.8.0/torchvision 0.9.0: keep code compatible with Python>=3.8 and PyTorch>=1.8 and version-gate newer APIs. The smoke tests hit the network (`yolov3-tiny.pt` from the `v9.6.0` release, coco128 from `ultralytics/assets`).
 
-## Architecture
+## Where to look
 
-This is a YOLOv5-lineage training/inference codebase packaging the three classic YOLOv3 **detection-only** models (yolov3, yolov3-spp, yolov3-tiny) — no segmentation, classification, or YOLOv5 weights exist here. Entry points are flat scripts at the repo root: `train.py`, `val.py`, `detect.py`, `export.py`, `benchmarks.py`, plus `hubconf.py` exposing `yolov3`/`yolov3_spp`/`yolov3_tiny`/`custom` for `torch.hub.load`. Models are defined declaratively in `models/*.yaml` and built by `parse_model()` in `models/yolo.py`; `models/common.py` holds the layer zoo and the `DetectMultiBackend` multi-format inference wrapper; `utils/` holds dataloaders, loss, metrics, plotting, and loggers.
-
-The repo depends on the `ultralytics` pip package and re-exports many helpers from it (see `utils/general.py`, `utils/torch_utils.py`); functions annotated `Keep local (do not dedup)` differ deliberately from their upstream namesakes (return arity, rounding, objectness channel) — do not "deduplicate" them. TensorFlow _export_ was removed, but the TF rows in `export.py:export_formats()` are load-bearing: they are positionally coupled to `DetectMultiBackend` suffix detection and `benchmarks.py`.
-
-Pretrained weights download from the GitHub release `v9.6.0` assets via `utils/downloads.py:attempt_download`. There is no PyPI publish workflow; releases are GitHub tags carrying `.pt` assets. `docker.yml` builds and pushes `ultralytics/yolov3:{latest,latest-cpu,latest-arm64}` to Docker Hub on every push to `master` (gated to the `ultralytics/yolov3` repo).
+- Detection only: `yolov3`, `yolov3-spp`, `yolov3-tiny` (`models/*.yaml`, built by `parse_model()` in `models/yolo.py`); no segment/classify code or YOLOv5 weights.
+- Layers and `DetectMultiBackend`/`AutoShape` → `models/common.py`; PyTorch Hub entry points → `hubconf.py`.
+- Weights download → `utils/downloads.py:attempt_download` (release `v9.6.0`); loss → `utils/loss.py`; NMS/box helpers → `utils/general.py`.
+- Loggers (CSV, TensorBoard, Ultralytics Platform, W&B, ClearML, Comet) → `utils/loggers/`; Platform run gating → `train.py`.
+- Docker images → `utils/docker/Dockerfile*`, pushed by `docker.yml` on every push to `master`.
 
 ## Conventions
 
-- The default branch is `master`, not `main` — target PRs at `master`.
-- Ultralytics Actions (`format.yml`) auto-formats PRs (Ruff, docformatter, codespell, prettier) and adds the `# Ultralytics 🚀 AGPL-3.0 License` header — never add or revert headers or formatting manually.
-- Google-style docstrings, 120-char lines (Ruff and docformatter both configured in `pyproject.toml`); every larger class and function needs a Google-style docstring (Args/Returns sections), while a one-line summary suffices for small helpers.
-- The CI smoke tests hit the live network: they download `yolov3-tiny.pt` from the v9.6.0 release and the coco128 dataset from `github.com/ultralytics/assets`.
-- Keep `requirements.txt` and `pyproject.toml` dependency floors aligned — Dependabot bumps both (monthly pip, weekly github-actions).
-- Links to `github.com/ultralytics/yolov5/(issues|pull|discussions)/<N>` are intentional upstream provenance — do not rewrite them to `yolov3` (those numbers 404 there). Bare yolov5 repo/tree/releases links were already rebranded.
-- README, docstrings, and tutorial content must stay evergreen and YOLOv3-focused: historical facts are fine, but no "latest/NEW/SOTA" promo for other models — reference the broader family only via version-less `github.com/ultralytics/ultralytics` pointers.
+- Default branch is `master`, not `main`; target PRs at `master`. No PyPI release: releases are GitHub tags carrying `.pt` assets.
+- Many helpers are re-exported from the `ultralytics` package; functions marked `# Keep local (do not dedup)` differ deliberately from their upstream namesakes (return arity, rounding, objectness channel) — do not deduplicate them.
+- Ultralytics Actions (`format.yml`) auto-commits Ruff/docformatter/Prettier/codespell fixes and the `# Ultralytics 🚀 AGPL-3.0 License` header; don't add or revert them by hand.
+- Keep dependency floors in `requirements.txt` and `pyproject.toml` aligned.
+- README, docstrings and tutorial stay YOLOv3-focused and evergreen: no "latest/NEW/SOTA" promotion of other models; point to the wider family only via version-less `github.com/ultralytics/ultralytics` links.
+
+## Pitfalls
+
+- The TensorFlow rows in `export.py:export_formats()` are load-bearing even though TF export was removed: `DetectMultiBackend._model_type` indexes the suffix list positionally and `benchmarks.py` iterates it.
+- Platform uploads happen only when `--platform-project` is passed on the current invocation; `--resume` never re-enables it from the saved `opt.yaml`, and resuming an already-uploaded run with a different project raises.
+- Links to `github.com/ultralytics/yolov5/(issues|pull)/<N>` are intentional upstream provenance; do not rewrite them to `yolov3` (those numbers 404 there).
