@@ -1,6 +1,7 @@
 # Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 """Logging utils."""
 
+import logging
 import os
 import warnings
 from pathlib import Path
@@ -136,6 +137,7 @@ class Loggers:
             try:
                 self.clearml = ClearmlLogger(self.opt, self.hyp)
             except Exception:
+                LOGGER.debug("ClearML initialization failed", exc_info=True)
                 self.clearml = None
                 prefix = colorstr("ClearML: ")
                 LOGGER.warning(
@@ -441,7 +443,7 @@ def log_tensorboard_graph(tb, model, imgsz=(640, 640)):
             warnings.simplefilter("ignore")  # suppress jit trace warning
             tb.add_graph(torch.jit.trace(de_parallel(model), im, strict=False), [])
     except Exception as e:
-        LOGGER.warning(f"TensorBoard graph visualization failure {e}")
+        LOGGER.warning(f"TensorBoard graph visualization failure {e}", exc_info=LOGGER.isEnabledFor(logging.DEBUG))
 
 
 def web_project_name(project):
