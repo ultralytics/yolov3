@@ -1,6 +1,7 @@
 # Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 """Image augmentation functions."""
 
+import logging
 import math
 import random
 
@@ -47,7 +48,7 @@ class Albumentations:
         except ImportError:  # package not installed, skip
             pass
         except Exception as e:
-            LOGGER.info(f"{prefix}{e}")
+            LOGGER.info(f"{prefix}{e}", exc_info=LOGGER.isEnabledFor(logging.DEBUG))
 
     def __call__(self, im, labels, p=1.0):
         """Applies transformations to an image and its bounding boxes with a probability `p`."""
