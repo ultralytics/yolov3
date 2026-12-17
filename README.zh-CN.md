@@ -168,9 +168,9 @@ YOLOv3 的检测能力建立在几个核心思想之上，使其兼具准确与�
 | [yolov3.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3.pt)           | 91.82         | 1.124         |
 | [yolov3-spp.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-spp.pt)   | 92.98         | 1.164         |
 
-表中为预热后以 640 像素、批量大小 1 测得的平均推理延迟。CPU 使用 8 个 AMD EPYC 9655 核心（ONNX Runtime 1.32 FP32），GPU 使用 NVIDIA RTX PRO 6000（TensorRT 11.5 FP16）。不计预处理和外部 NMS。
+预热后以 640 像素、批量大小 1 测量平均推理延迟。CPU 使用 8 个 AMD EPYC 9655 核心（ONNX Runtime 1.32 FP32），GPU 使用 NVIDIA RTX PRO 6000（TensorRT 11.5 FP16）。不计预处理和外部 NMS。
 
-![YOLOv3-tiny、YOLOv3 和 YOLOv3-SPP（416 和 640 像素）与 YOLOv5（640 像素）的 COCO mAP 和 RTX PRO 6000 推理延迟对比](https://raw.githubusercontent.com/ultralytics/assets/4b8132a680ba5bd8a9ee9316b76797eedbca874d/yolov3/performance-comparison.png)
+![YOLOv3 和 YOLOv5 在 640 像素下的 COCO mAP 与 RTX PRO 6000 推理延迟对比](https://raw.githubusercontent.com/ultralytics/assets/74bcec678f77914123f30d580ca5d32e51a8c1e8/yolov3/performance-comparison.png)
 
 ## 🧩 集成
 
