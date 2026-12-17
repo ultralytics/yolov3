@@ -401,7 +401,7 @@ class DetectMultiBackend(nn.Module):
         elif jit:  # TorchScript
             LOGGER.info(f"Loading {w} for TorchScript inference...")
             extra_files = {"config.txt": ""}  # model metadata
-            model = torch.jit.load(w, _extra_files=extra_files, map_location=device)
+            model = torch.jit._serialization.load(w, _extra_files=extra_files, map_location=device)
             model.half() if fp16 else model.float()
             if extra_files["config.txt"]:  # load metadata dict
                 d = json.loads(
@@ -543,8 +543,10 @@ class DetectMultiBackend(nn.Module):
             check_requirements("paddlepaddle-gpu" if cuda else "paddlepaddle")
             import paddle.inference as pdi
 
-            if not Path(w).is_file():  # if not *.pdmodel
-                w = next(Path(w).rglob("*.pdmodel"))  # get *.pdmodel file from *_paddle_model dir
+            if Path(w).is_dir():
+                w = next(Path(w).rglob("*.pdiparams")).with_suffix(".json")
+                if not w.is_file():
+                    w = w.with_suffix(".pdmodel")  # Paddle 2
             weights = Path(w).with_suffix(".pdiparams")
             config = pdi.Config(str(w), str(weights))
             if cuda:
