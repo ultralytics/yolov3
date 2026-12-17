@@ -173,13 +173,13 @@ def plot_val_study(file="", dir="", x=None):  # from utils.plots import *; plot_
         )
 
     ax2.plot(
-        [0.798, 1.199, 1.572, 2.527, 3.882, 7.503],
+        [0.846, 1.063, 1.554, 3.153, 5.724, 13.877],
         [34.6, 40.5, 43.0, 47.5, 49.7, 51.5],
         "k.-",
         linewidth=2,
         markersize=8,
         alpha=0.25,
-        label="EfficientDet (RTX PRO 6000, TensorRT FP16, batch 1)",
+        label="EfficientDet (RTX PRO 6000, PyTorch FP16, batch 8)",
     )
 
     ax2.grid(alpha=0.2)
