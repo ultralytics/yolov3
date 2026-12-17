@@ -162,11 +162,13 @@ YOLOv3 的检测能力建立在几个核心思想之上，使其兼具准确与�
 
 三款模型均在 [COCO](https://docs.ultralytics.com/datasets/detect/coco)（80 类）上训练，并在首次使用时从 [YOLOv3 版本资源](https://github.com/ultralytics/yolov3/releases)自动下载。
 
-| 模型                                                                                            | 说明                                                |
-| ----------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| [yolov3-tiny.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-tiny.pt) | 轻量的两尺度模型——最快的选择，适合 CPU 和边缘设备。 |
-| [yolov3.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3.pt)           | 原始 Darknet-53 模型——速度与精度的有力平衡。        |
-| [yolov3-spp.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-spp.pt)   | 增加空间金字塔池化，扩大感受野并提升精度。          |
+| 模型                                                                                            | CPU 延迟 (ms) | GPU 延迟 (ms) |
+| ----------------------------------------------------------------------------------------------- | ------------- | ------------- |
+| [yolov3-tiny.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-tiny.pt) | 9.04          | 0.160         |
+| [yolov3.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3.pt)           | 91.82         | 1.124         |
+| [yolov3-spp.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-spp.pt)   | 92.98         | 1.164         |
+
+预热后以 640 像素、批量大小 1 测量平均推理延迟。CPU 使用 8 个 AMD EPYC 9655 核心（ONNX Runtime 1.32 FP32），GPU 使用 NVIDIA RTX PRO 6000（TensorRT 11.5 FP16）。不计预处理和外部 NMS。
 
 ## 🧩 集成
 

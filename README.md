@@ -162,11 +162,13 @@ Models are defined declaratively in [`models/*.yaml`](https://github.com/ultraly
 
 All three models are trained on [COCO](https://docs.ultralytics.com/datasets/detect/coco) (80 classes) and download automatically from the [YOLOv3 release assets](https://github.com/ultralytics/yolov3/releases) on first use.
 
-| Model                                                                                           | Description                                                                       |
-| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [yolov3-tiny.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-tiny.pt) | Lightweight two-scale model — the fastest option, ideal for CPU and edge devices. |
-| [yolov3.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3.pt)           | The original Darknet-53 model — a strong balance of speed and accuracy.           |
-| [yolov3-spp.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-spp.pt)   | Adds Spatial Pyramid Pooling for a larger receptive field and improved accuracy.  |
+| Model                                                                                           | CPU latency (ms) | GPU latency (ms) |
+| ----------------------------------------------------------------------------------------------- | ---------------- | ---------------- |
+| [yolov3-tiny.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-tiny.pt) | 9.04             | 0.160            |
+| [yolov3.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3.pt)           | 91.82            | 1.124            |
+| [yolov3-spp.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-spp.pt)   | 92.98            | 1.164            |
+
+Mean inference time at 640 px and batch size 1 after warmup on 8 AMD EPYC 9655 cores (ONNX Runtime 1.32 FP32) and an NVIDIA RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ## 🧩 Integrations
 
