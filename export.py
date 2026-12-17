@@ -178,13 +178,13 @@ def export_torchscript(model, im, file, optimize, prefix=colorstr("TorchScript:"
         (None): Placeholder returned for interface consistency with the `try_export` decorator.
 
     Notes:
-        Uses `torch.jit.trace` to trace the model. Metadata (input shape, stride, class names) is stored in an extra
+        Traces the model. Metadata (input shape, stride, class names) is stored in an extra
         `config.txt` file embedded in the TorchScript archive.
     """
     LOGGER.info(f"\n{prefix} starting export with torch {torch.__version__}...")
     f = file.with_suffix(".torchscript")
 
-    ts = torch.jit.trace(model, im, strict=False)
+    ts = torch.jit._trace.trace(model, im, strict=False)
     d = {"shape": im.shape, "stride": int(max(model.stride)), "names": model.names}
     extra_files = {"config.txt": json.dumps(d)}  # torch._C.ExtraFilesMap()
     if optimize:  # https://pytorch.org/tutorials/recipes/mobile_interpreter.html
@@ -408,7 +408,7 @@ def export_coreml(model, im, file, int8, half, nms, prefix=colorstr("CoreML:")):
 
     if nms:
         model = iOSModel(model, im)
-    ts = torch.jit.trace(model, im, strict=False)  # TorchScript model
+    ts = torch.jit._trace.trace(model, im, strict=False)  # TorchScript model
     ct_model = ct.convert(ts, inputs=[ct.ImageType("image", shape=im.shape, scale=1 / 255, bias=[0, 0, 0])])
     bits, mode = (8, "kmeans_lut") if int8 else (16, "linear") if half else (32, None)
     if bits < 32:
