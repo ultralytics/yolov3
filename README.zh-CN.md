@@ -170,6 +170,8 @@ YOLOv3 的检测能力建立在几个核心思想之上，使其兼具准确与�
 
 预热后以 640 像素、批量大小 1 测量平均推理延迟。CPU 使用 8 个 AMD EPYC 9655 核心（ONNX Runtime 1.32 FP32），GPU 使用 NVIDIA RTX PRO 6000（TensorRT 11.5 FP16）。不计预处理和外部 NMS。
 
+![YOLOv3 和 YOLOv5 在 640 像素下的 COCO mAP 与 RTX PRO 6000 推理延迟对比](https://raw.githubusercontent.com/ultralytics/assets/7e06a3828d40a70b0e377f160bd2644d724bd0da/yolov3/performance-comparison.png)
+
 ## 🧩 集成
 
 使用 `train.py` 训练目标检测模型时，`--project` 指定本地输出目录。若要比较多次训练的结果，可以使用以下工具。

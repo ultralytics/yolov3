@@ -170,6 +170,8 @@ All three models are trained on [COCO](https://docs.ultralytics.com/datasets/det
 
 Mean inference time at 640 px and batch size 1 after warmup on 8 AMD EPYC 9655 cores (ONNX Runtime 1.32 FP32) and an NVIDIA RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
+![YOLOv3 and YOLOv5 COCO mAP vs. RTX PRO 6000 latency at 640 px](https://raw.githubusercontent.com/ultralytics/assets/7e06a3828d40a70b0e377f160bd2644d724bd0da/yolov3/performance-comparison.png)
+
 ## 🧩 Integrations
 
 For detection training with `train.py`, `--project` sets the local output directory. To compare runs online, choose a logger.
