@@ -168,7 +168,9 @@ All three models are trained on [COCO](https://docs.ultralytics.com/datasets/det
 | [yolov3.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3.pt)           | 91.82            | 1.124            |
 | [yolov3-spp.pt](https://github.com/ultralytics/yolov3/releases/download/v9.6.0/yolov3-spp.pt)   | 92.98            | 1.164            |
 
-Mean inference time at 640 px and batch size 1 after warmup on 8 AMD EPYC 9655 cores (ONNX Runtime 1.32 FP32) and an NVIDIA RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
+The table shows mean inference time at 640 px and batch size 1 after warmup on 8 AMD EPYC 9655 cores (ONNX Runtime 1.32 FP32) and an NVIDIA RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
+
+![COCO mAP vs. RTX PRO 6000 latency for YOLOv3-tiny, YOLOv3 and YOLOv3-SPP at 416 and 640 px and YOLOv5 at 640 px](https://raw.githubusercontent.com/ultralytics/assets/4b8132a680ba5bd8a9ee9316b76797eedbca874d/yolov3/performance-comparison.png)
 
 ## 🧩 Integrations
 
