@@ -62,20 +62,20 @@ classifiers = [
 # Required dependencies ------------------------------------------------------------------------------------------------
 dependencies = [
     "matplotlib>=3.5.0",
-    "numpy>=1.23.5",
-    "opencv-python>=4.6.0",
-    "pillow>=10.3.0",
+    "numpy>=2.2.6",
+    "opencv-python>=5.1.0.95",
+    "pillow>=12.3.0",
     "requests>=2.32.2",
-    "scipy>=1.4.1",
+    "scipy>=1.15.3",
     "setuptools>=70.0.0",
     "torch>=1.8.0",
     "torchvision>=0.9.0",
     "psutil>=5.9.0", # system utilization
-    "ultralytics-thop>=2.2.5", # FLOPs computation https://github.com/ultralytics/thop
-    "pandas>=1.1.4",
+    "ultralytics-thop>=2.2.6", # FLOPs computation https://github.com/ultralytics/thop
+    "pandas>=2.3.3",
     "packaging>=25.0", # general utilities
-    "seaborn>=0.11.0", # plotting
-    "ultralytics>=8.4.244",
+    "seaborn>=0.13.2", # plotting
+    "ultralytics>=8.4.247",
 ]
 
 # Optional dependencies ------------------------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ dev = [
 ]
 export = [
     "onnx>=1.17.0", # ONNX export
-    "coremltools>=7.0; platform_system != 'Windows'", # CoreML only supported on macOS and Linux
+    "coremltools>=9.0; platform_system != 'Windows'", # CoreML only supported on macOS and Linux
     "openvino-dev>=2023.0", # OpenVINO export
 ]
 # scikit-learn==0.19.2  # CoreML quantization
@@ -98,11 +98,11 @@ logging = [
     "wandb", # https://docs.ultralytics.com/integrations/weights-biases
     "comet_ml", # https://docs.ultralytics.com/integrations/comet
     "tensorboard>=2.13.0",
-    "dvclive>=2.12.0",
+    "dvclive>=3.49.1",
 ]
 extra = [
     "ipython", # interactive notebook
-    "albumentations>=1.0.3", # training augmentations
+    "albumentations>=2.0.8", # training augmentations
     "pycocotools>=2.0.11", # COCO mAP
 ]
 
