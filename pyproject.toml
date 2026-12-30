@@ -109,7 +109,7 @@ extra = [
 [project.urls]
 "Bug Reports" = "https://github.com/ultralytics/yolov3/issues"
 "Funding" = "https://ultralytics.com"
-"Source" = "https://github.com/ultralytics/yolov3/"
+"Source" = "https://github.com/ultralytics/yolov3"
 
 # Tools settings -------------------------------------------------------------------------------------------------------
 [tool.ruff]
